@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <title>المنصة الإلكترونية لوحدة القياس والتقويم</title>
+
+    <!-- البيانات التي تظهر في معاينة الواتساب -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mau-bus-alexu.github.io/">
+    <meta property="og:title" content="المنصة الإلكترونية لوحدة القياس والتقويم">
+    <meta property="og:description" content="المنصة الإلكترونية لوحدة القياس والتقويم - كلية الاعمال">
+    <meta property="og:image" content="https://mau-bus-alexu.github.io/logo_unit.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1039">
+    <meta property="og:image:height" content="1200">
+
+    <!-- تحويل فوري مع الحفاظ على أي صفحة فرعية في الرابط -->
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      params.delete("v");
+      params.set("embed", "true");
+      window.location.replace("https://bus-alex.streamlit.app/?" + params.toString());
+    </script>
+  </head>
+  <body>
+    <p>جاري التحويل... <a href="https://bus-alex.streamlit.app/?embed=true">اضغط هنا</a></p>
+  </body>
+</html>
