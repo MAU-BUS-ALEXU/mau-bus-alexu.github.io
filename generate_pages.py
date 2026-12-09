@@ -4,6 +4,7 @@ import os
 import shutil
 
 OUTPUT_DIR = "_site"
+FIXED_DESCRIPTION = "وحدة القياس والتقويم بكلية الأعمال - جامعة الإسكندرية"
 
 
 def build_html(
@@ -52,8 +53,7 @@ def main():
     site_url = config["site_url"].rstrip("/")
     target_app = config["target_app"].rstrip("/")
     site_title = config["site_title"]
-    default_desc = config["default_description"]
-    desc_suffix = config.get("description_suffix", "كلية الأعمال، جامعة الإسكندرية")
+    fixed_desc = config.get("fixed_description", FIXED_DESCRIPTION)
     image_file = config.get("image", "logo_unit.jpg")
     image_width = config.get("image_width", 1039)
     image_height = config.get("image_height", 1200)
@@ -81,7 +81,7 @@ def main():
         page_title=site_title,
         og_url=f"{site_url}/",
         og_title=site_title,
-        og_description=default_desc,
+        og_description=fixed_desc,
         image_url=image_url,
         image_width=image_width,
         image_height=image_height,
@@ -91,7 +91,7 @@ def main():
     with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_html)
 
-    # 2. إنشاء ملف HTML مخصص لكل مهمة داخل pages.json
+    # 2. إنشاء ملف HTML مخصص لكل مهمة (السطر الأول: اسم المهمة، السطر الثاني: وصف ثابت)
     pages = config.get("pages", {})
     for slug, info in pages.items():
         slug = slug.strip().strip("/")
@@ -100,15 +100,13 @@ def main():
 
         if isinstance(info, str):
             task_name = info.strip()
-            og_title = site_title
-            og_desc = f"{task_name} - {desc_suffix}" if task_name else default_desc
+            og_title = task_name or site_title
+            og_desc = fixed_desc
             page_title = f"{task_name} | {site_title}" if task_name else site_title
         else:
             task_name = str(info.get("title", "")).strip()
-            og_title = str(info.get("og_title", site_title)).strip() or site_title
-            og_desc = str(info.get("description", "")).strip() or (
-                f"{task_name} - {desc_suffix}" if task_name else default_desc
-            )
+            og_title = str(info.get("og_title", task_name or site_title)).strip() or site_title
+            og_desc = str(info.get("description", fixed_desc)).strip() or fixed_desc
             page_title = f"{task_name} | {site_title}" if task_name else site_title
 
         task_script = f"""      const params = new URLSearchParams(window.location.search);
@@ -131,7 +129,7 @@ def main():
         with open(os.path.join(OUTPUT_DIR, f"{slug}.html"), "w", encoding="utf-8") as f:
             f.write(task_html)
 
-    # 3. صفحة 404.html ذكية كخطة أمان لأي مهمة جديدة لم تُضف بعد في pages.json
+    # 3. صفحة 404.html ذكية لأي مهمة جديدة لم تُضف بعد في pages.json
     fallback_script = f"""      const pathSlug = decodeURIComponent(window.location.pathname).replace(/^\\/+|\\/+$/g, "").replace(/\\.html$/i, "");
       const params = new URLSearchParams(window.location.search);
       params.delete("v");
@@ -145,7 +143,7 @@ def main():
         page_title=site_title,
         og_url=f"{site_url}/",
         og_title=site_title,
-        og_description=default_desc,
+        og_description=fixed_desc,
         image_url=image_url,
         image_width=image_width,
         image_height=image_height,
